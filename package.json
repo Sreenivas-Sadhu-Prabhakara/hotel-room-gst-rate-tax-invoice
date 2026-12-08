@@ -1,0 +1,6 @@
+{
+  "name": "hotel-room-gst-rate-tax-invoice",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

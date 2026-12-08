@@ -1,0 +1,59 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+@media (max-width:640px){ .row3, .row2 { grid-template-columns:1fr; } }
+.fine { font-size:.8rem; color:var(--ink-3); margin:4px 0 0; }
+.fine.bad, .bad { color:var(--bad); }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.block { margin:28px 0; }
+.cols.calc { padding:0; }
+.sub3 { font-size:.95rem; margin:18px 0 8px; }
+.indent { margin-left:26px; }
+.tablewrap { overflow-x:auto; position:relative; } /* keeps the .sr label inside the scroller */
+
+.jump { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:18px; font-size:.88rem; }
+
+textarea, input[type=date] {
+  width:100%; font:inherit; font-size:.95rem; padding:10px 13px; border-radius:9px;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink);
+}
+textarea:focus, input[type=date]:focus { outline:2px solid var(--tool); outline-offset:1px; border-color:var(--tool); }
+.check { display:flex; gap:8px; align-items:flex-start; font-size:.9rem; color:var(--ink-2); margin:4px 0 14px; cursor:pointer; }
+.check input { margin-top:4px; accent-color:var(--tool); }
+fieldset.plain { border:none; padding:0; margin:0 0 14px; }
+fieldset.plain legend { font-size:.85rem; font-weight:600; color:var(--ink-2); margin-bottom:8px; padding:0; }
+
+.ratebox { margin-top:10px; border-top:1px solid var(--line); padding-top:12px; }
+.ratebox summary { cursor:pointer; font-weight:600; color:var(--ink-2); }
+table.edit td { padding:6px 4px; vertical-align:middle; }
+table.edit input[type=text], table.edit input[type=number], table.edit input[type=date] { padding:8px 9px; font-size:.88rem; min-width:90px; }
+table.edit th { font-size:.78rem; color:var(--ink-2); white-space:nowrap; }
+#lines td:first-child input { min-width:150px; }
+.btn.rm { padding:6px 11px; }
+.btn:disabled { opacity:.45; cursor:not-allowed; filter:none; }
+.btn.danger { color:var(--bad); }
+.filebtn { position:relative; overflow:hidden; display:inline-flex; align-items:center; }
+.filebtn input { position:absolute; inset:0; opacity:0; cursor:pointer; }
+.filebtn:focus-within { outline:2px solid var(--tool); outline-offset:1px; }
+
+.errors { font-size:.85rem; color:var(--bad); background:color-mix(in srgb,var(--bad) 7%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line)); border-radius:8px; padding:10px 14px; margin:14px 0; }
+.errors ul { margin:6px 0 0; padding-left:18px; }
+
+/* rendered invoice / voucher */
+.doc { border:1px solid var(--line-2); border-radius:var(--radius); padding:18px; margin-top:16px; background:var(--surface); }
+.dochead { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; border-bottom:2px solid var(--tool); padding-bottom:10px; margin-bottom:12px; }
+.dochead h3 { margin:0; font-size:1.2rem; }
+.docright { font-size:.85rem; text-align:right; color:var(--ink-2); }
+.parties { display:grid; grid-template-columns:1fr; gap:10px; margin:10px 0; font-size:.9rem; }
+.dk { font-size:.78rem; color:var(--ink-3); }
+.doctable th { font-size:.76rem; color:var(--ink-2); white-space:nowrap; }
+.doctable td { font-size:.85rem; vertical-align:top; }
+.totals { max-width:420px; margin:12px 0 0 auto; }
+.sign { margin-top:28px; text-align:right; font-size:.85rem; color:var(--ink-2); }
+
+.printdoc { display:none; }
+@media print {
+  body.printing > *:not(.printdoc) { display:none !important; }
+  body.printing .printdoc { display:block; color:#000; padding:0; }
+  body.printing .printdoc .tablewrap { overflow:visible; }
+  .doc { border:none; padding:0; }
+}

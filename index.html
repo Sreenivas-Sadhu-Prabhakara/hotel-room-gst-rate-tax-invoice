@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Hotel room GST rate &amp; tax-invoice helper · Open MSME</title>
+  <meta name="description" content="Find the right GST slab for each hotel room-night from its transaction value, issue a SAC 9963 tax invoice and advance receipt voucher with the CGST/SGST split, and keep a yearly specified-premises decision log. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Hotel room GST rate &amp; tax-invoice helper · Open MSME">
+  <meta property="og:description" content="Right GST rate per room-night, a compliant tax invoice and advance receipt, and a specified-premises decision log for your auditor.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">hotel room GST</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Tourism &amp; hospitality · India</div>
+        <h1>Hotel room GST rate &amp; tax-invoice helper</h1>
+        <p class="lede">Put in the room rate, extra bed and discount: get the GST slab that applies to that room-night on its transaction value, a SAC 9963 tax invoice or advance receipt voucher with the CGST/SGST split, and a yearly specified-premises decision log for your auditor.</p>
+        <div class="who">
+          <span class="pill">Hotels, resorts &amp; homestays</span>
+          <span class="pill reg">SAC 9963</span>
+          <span class="pill reg">Specified premises</span>
+          <span class="pill">Data stays in this browser</span>
+        </div>
+        <nav class="jump" aria-label="Sections">
+          <a href="#property">Property &amp; rates</a>
+          <a href="#check">Rate check</a>
+          <a href="#invoice">Tax invoice</a>
+          <a href="#advance">Advance receipt</a>
+          <a href="#premises">Specified premises log</a>
+          <a href="#register">Register</a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- Property & rate table -->
+      <section class="card block" id="property">
+        <h2>1 · Your property</h2>
+        <div class="row2">
+          <div class="field"><label for="p-name">Legal / trade name</label><input type="text" id="p-name" autocomplete="organization"></div>
+          <div class="field"><label for="p-gstin">GSTIN</label><input type="text" id="p-gstin" maxlength="15" autocomplete="off" spellcheck="false"><p class="fine" id="p-gstin-msg" aria-live="polite"></p></div>
+        </div>
+        <div class="field"><label for="p-addr">Address of the hotel <span class="hint">place of supply is where the property is</span></label><textarea id="p-addr" rows="2"></textarea></div>
+        <div class="row3">
+          <div class="field"><label for="p-sac">SAC on invoice <span class="hint">4 or 6 digits</span></label><input type="text" id="p-sac" maxlength="8"></div>
+          <div class="field"><label for="p-inv">Invoice series</label><input type="text" id="p-inv"></div>
+          <div class="field"><label for="p-rv">Receipt voucher series</label><input type="text" id="p-rv"></div>
+        </div>
+        <p class="fine">Series: <code>{FY}</code> becomes the financial year, e.g. <code>INV/{FY}/</code> → <code>INV/25-26/1</code>. Full serial must stay within 16 characters (letters, digits, <code>-</code> and <code>/</code>).</p>
+
+        <details class="ratebox" id="ratebox">
+          <summary>Rate table — check current rules</summary>
+          <p class="fine">Accommodation slabs by date the night falls on. These are defaults, not legal advice: confirm against the current notification and edit if the law changes.</p>
+          <div class="tablewrap">
+            <table class="breakdown edit" id="regimes">
+              <thead><tr><th>In force from</th><th class="num">Threshold ₹ / unit / day</th><th class="num">Rate up to threshold %</th><th>ITC on low slab</th><th class="num">Rate above %</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="row3">
+            <div class="field"><label for="r-spec">Restaurant, specified premises %</label><input type="text" id="r-spec" inputmode="decimal"></div>
+            <div class="field"><label for="r-other">Restaurant, other premises %</label><input type="text" id="r-other" inputmode="decimal"></div>
+            <div class="field"><label for="r-adv">Advance, rate not yet known %</label><input type="text" id="r-adv" inputmode="decimal"></div>
+          </div>
+          <div class="btnrow"><button class="btn ghost" id="r-add" type="button">Add a rate row</button><button class="btn ghost" id="r-reset" type="button">Restore defaults</button></div>
+          <p class="fine bad" id="r-msg" aria-live="polite"></p>
+        </details>
+      </section>
+
+      <!-- Quick rate check -->
+      <div class="cols calc" id="check">
+        <section class="card">
+          <h2>2 · Rate check for one room-night</h2>
+          <div class="row2">
+            <div class="field"><label for="c-date">Night of</label><input type="date" id="c-date"></div>
+            <div class="field"><label for="c-rate">Room charge per night</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="c-rate" value="8000"></div></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="c-extra">Extra bed / add-ons per night</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="c-extra" value="0"></div></div>
+            <div class="field"><label for="c-disc">Discount shown on invoice</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="c-disc" value="600"></div></div>
+          </div>
+          <label class="check"><input type="checkbox" id="c-incl"> Prices above already include GST</label>
+        </section>
+        <section class="card sticky" aria-live="polite">
+          <h2>Result</h2>
+          <div class="result-primary">
+            <div class="k" id="c-k">GST on this room-night</div>
+            <div class="v" id="c-v">—</div>
+            <div class="sub" id="c-sub">—</div>
+          </div>
+          <table class="breakdown"><tbody id="c-table"></tbody></table>
+          <p class="note" id="c-note" hidden></p>
+        </section>
+      </div>
+
+      <!-- Tax invoice -->
+      <section class="card block" id="invoice">
+        <h2>3 · Tax invoice</h2>
+        <div class="row3">
+          <div class="field"><label for="i-date">Invoice date</label><input type="date" id="i-date"></div>
+          <div class="field"><label for="i-no">Invoice number</label><input type="text" id="i-no" maxlength="16" spellcheck="false"></div>
+          <div class="field"><label for="i-ggstin">Guest GSTIN <span class="hint">if registered</span></label><input type="text" id="i-ggstin" maxlength="15" spellcheck="false"><p class="fine" id="i-ggstin-msg" aria-live="polite"></p></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="i-guest">Guest / company name</label><input type="text" id="i-guest"></div>
+          <div class="field"><label for="i-gaddr">Guest address</label><input type="text" id="i-gaddr"></div>
+        </div>
+        <h3 class="sub3">Rooms</h3>
+        <div class="tablewrap">
+          <table class="breakdown edit" id="lines">
+            <thead><tr><th>Room / description</th><th>Check-in</th><th class="num">Nights</th><th class="num">Rate / night ₹</th><th class="num">Extra bed ₹</th><th class="num">Discount / night ₹</th><th><span class="sr">Remove</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="btnrow"><button class="btn ghost" id="i-addline" type="button">Add a room</button></div>
+        <label class="check"><input type="checkbox" id="i-incl"> Rates above already include GST</label>
+        <div class="row2">
+          <div class="field"><label for="i-adv">Advance received and adjusted <span class="hint">incl. GST</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="i-adv" value="0"></div></div>
+          <div class="field"><label for="i-advref">Against receipt voucher no.</label><input type="text" id="i-advref" maxlength="16"></div>
+        </div>
+        <div class="errors" id="i-err" aria-live="polite" hidden></div>
+        <div class="doc" id="i-doc"></div>
+        <div class="btnrow">
+          <button class="btn primary" id="i-issue" type="button">Issue &amp; save to register</button>
+          <button class="btn ghost" id="i-print" type="button">Print / Save PDF</button>
+          <button class="btn ghost" id="i-new" type="button">New invoice</button>
+        </div>
+        <p class="fine" id="i-msg" aria-live="polite"></p>
+      </section>
+
+      <!-- Advance receipt voucher -->
+      <section class="card block" id="advance">
+        <h2>4 · Advance receipt voucher</h2>
+        <p class="fine">GST is due on an advance for a service when you receive it. Issue a receipt voucher now; adjust it on the final invoice.</p>
+        <div class="row3">
+          <div class="field"><label for="a-date">Date received</label><input type="date" id="a-date"></div>
+          <div class="field"><label for="a-no">Voucher number</label><input type="text" id="a-no" maxlength="16" spellcheck="false"></div>
+          <div class="field"><label for="a-amt">Amount received <span class="hint">incl. GST</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="a-amt" value="5000"></div></div>
+        </div>
+        <div class="row3">
+          <div class="field"><label for="a-guest">Guest / company name</label><input type="text" id="a-guest"></div>
+          <div class="field"><label for="a-gaddr">Guest address</label><input type="text" id="a-gaddr"></div>
+          <div class="field"><label for="a-ggstin">Guest GSTIN <span class="hint">if registered</span></label><input type="text" id="a-ggstin" maxlength="15" spellcheck="false"></div>
+        </div>
+        <fieldset class="field plain">
+          <legend>Is the rate known yet?</legend>
+          <label class="check"><input type="radio" name="a-basis" value="known" checked> Yes — one room, booked at</label>
+          <div class="row2 indent">
+            <div class="field"><label for="a-val">Room value per night <span class="hint">after discount, excl. GST</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="a-val" value="4500"></div></div>
+            <div class="field"><label for="a-stay">First night of stay</label><input type="date" id="a-stay"></div>
+          </div>
+          <label class="check"><input type="radio" name="a-basis" value="unknown"> No — rate not determinable yet (uses the fallback rate in the rate table)</label>
+        </fieldset>
+        <div class="errors" id="a-err" aria-live="polite" hidden></div>
+        <div class="doc" id="a-doc"></div>
+        <div class="btnrow">
+          <button class="btn primary" id="a-issue" type="button">Issue &amp; save to register</button>
+          <button class="btn ghost" id="a-print" type="button">Print / Save PDF</button>
+          <button class="btn ghost" id="a-new" type="button">New voucher</button>
+        </div>
+        <p class="fine" id="a-msg" aria-live="polite"></p>
+      </section>
+
+      <!-- Specified premises -->
+      <div class="cols calc" id="premises">
+        <section class="card">
+          <h2>5 · Specified premises — yearly decision</h2>
+          <div class="row2">
+            <div class="field"><label for="s-fy">Financial year being decided</label><input type="text" id="s-fy" placeholder="2026-27"></div>
+            <div class="field"><label for="s-max">Highest room value per unit per day in the previous FY</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="s-max" value="6500"></div></div>
+          </div>
+          <label class="check"><input type="checkbox" id="s-decl"> We filed (or will file) the declaration to treat the premises as specified premises</label>
+          <div class="field indent"><label for="s-decldate">Declaration filed on</label><input type="date" id="s-decldate"></div>
+          <h3 class="sub3">Optional: what it costs either way</h3>
+          <div class="row2">
+            <div class="field"><label for="s-turn">Expected restaurant turnover for the year <span class="hint">excl. GST</span></label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="s-turn" value="0"></div></div>
+            <div class="field"><label for="s-itc">Eligible input GST on restaurant inputs</label><div class="inp has-pre"><span class="pre">₹</span><input type="text" inputmode="decimal" id="s-itc" value="0"></div></div>
+          </div>
+          <div class="field"><label for="s-notes">Notes for the auditor</label><textarea id="s-notes" rows="2"></textarea></div>
+          <div class="btnrow"><button class="btn primary" id="s-record" type="button">Record this decision</button></div>
+          <p class="fine" id="s-msg" aria-live="polite"></p>
+        </section>
+        <section class="card sticky" aria-live="polite">
+          <h2>Result</h2>
+          <div class="result-primary">
+            <div class="k">Status for the year</div>
+            <div class="v" id="s-v">—</div>
+            <div class="sub" id="s-sub">—</div>
+          </div>
+          <table class="breakdown"><tbody id="s-table"></tbody></table>
+        </section>
+      </div>
+
+      <section class="card block" id="log">
+        <h2>Rate-decision log</h2>
+        <div class="tablewrap"><table class="breakdown" id="log-table"><thead><tr><th>FY</th><th>Recorded</th><th class="num">Prev-FY max / unit / day</th><th>Declaration</th><th>Status</th><th>Restaurant</th><th>Room slabs in force</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+        <div class="btnrow"><button class="btn ghost" id="log-csv" type="button">Export CSV</button><button class="btn ghost" id="log-print" type="button">Print log</button></div>
+      </section>
+
+      <!-- Register -->
+      <section class="card block" id="register">
+        <h2>6 · Register of issued documents</h2>
+        <div class="tablewrap"><table class="breakdown" id="reg-table"><thead><tr><th>Type</th><th>Number</th><th>Date</th><th>Guest</th><th class="num">Taxable</th><th class="num">CGST</th><th class="num">SGST/UTGST</th><th class="num">Total</th></tr></thead><tbody></tbody></table></div>
+        <div class="btnrow">
+          <button class="btn ghost" id="reg-csv" type="button">Export CSV</button>
+          <button class="btn ghost" id="reg-json" type="button">Back up all data (JSON)</button>
+          <label class="btn ghost filebtn">Restore backup<input type="file" id="reg-restore" accept="application/json,.json"></label>
+          <button class="btn ghost danger" id="reg-wipe" type="button">Erase all data in this browser</button>
+        </div>
+        <p class="fine" id="reg-msg" aria-live="polite"></p>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p><strong>The rate follows the transaction value of each unit, each day.</strong> For hotel accommodation (SAC 9963) the GST slab is decided by the value actually charged for a unit of accommodation per day — the room charge plus anything billed with the unit such as an extra bed, less any discount shown on the invoice. It is not decided by a printed or "declared" tariff. The tool rates every night separately, so a stay that crosses a rate change, or a room whose discount takes it under the threshold, lands in the right slab.</p>
+        <p><strong>Discounts count only when they are on the invoice.</strong> Under section 15 of the CGST Act, a discount given before or at the time of supply and recorded in the invoice is excluded from the value. A discount you give later without recording it does not change the slab.</p>
+        <p><strong>Always CGST + SGST.</strong> Under section 12(3) of the IGST Act the place of supply for hotel accommodation is the location of the property, so a guest from another state — or a company with a GSTIN elsewhere — is still billed CGST + SGST of the hotel's state, never IGST. In a union territory without a legislature the second half is UTGST; the tool reads that from your GSTIN's state code.</p>
+        <p><strong>Tax-inclusive tariffs have a dead zone.</strong> If you quote "all-inclusive" prices, the pre-tax value depends on the rate, and the rate depends on the pre-tax value. With a ₹7,500 threshold and 5% / 18% slabs, an inclusive price above ₹7,875 and up to ₹8,850 has no consistent answer. The tool tells you to reprice rather than guessing.</p>
+        <p><strong>Advances.</strong> For services, GST is due when payment is received if that is before the invoice. Section 31(3)(d) of the CGST Act and rule 50 of the CGST Rules require a receipt voucher; where the rate cannot be determined when the advance comes in, rule 50 says to charge 18% (editable). Adjust the advance on the final invoice; the invoice still shows tax on the full stay.</p>
+        <p><strong>Specified premises.</strong> From 1 April 2025 a hotel premises is "specified premises" for a financial year if, in the previous year, it charged more than ₹7,500 per unit per day for any room, or if the owner opted in by declaration. The status decides the restaurant rate at the premises: 18% with input tax credit, or 5% without. Use the comparison to see which is cheaper, record the decision, and print the log for your auditor.</p>
+
+        <h2>Rules the tool implements</h2>
+        <div class="tablewrap">
+          <table class="breakdown">
+            <thead><tr><th>Rule</th><th>What the tool does with it</th></tr></thead>
+            <tbody>
+              <tr><td>Accommodation rate, SAC 9963 — value per unit per day</td><td>Slab per room-night on transaction value; default ≤ ₹7,500 at 5% without ITC and above at 18% from 22 Sep 2025; 12% / 18% from 18 Jul 2022. Editable — check current rules.</td></tr>
+              <tr><td>Section 15, CGST Act (value of supply)</td><td>Discount recorded on the invoice lowers the value and can change the slab.</td></tr>
+              <tr><td>Section 12(3), IGST Act (place of supply)</td><td>Location of the hotel, so CGST + SGST/UTGST, never IGST.</td></tr>
+              <tr><td>Rule 46, CGST Rules (tax invoice)</td><td>Supplier and recipient details, GSTIN, serial of up to 16 characters, SAC, value, rate, tax, place of supply, reverse-charge statement, signature line.</td></tr>
+              <tr><td>Section 31(3)(d) CGST Act, rule 50 CGST Rules (receipt voucher)</td><td>Voucher on advance; tax backed out of the amount received; fallback 18% when rate unknown.</td></tr>
+              <tr><td>Specified premises (from 1 Apr 2025)</td><td>Previous-FY value test or declaration; restaurant rate 18% with ITC vs 5% without; yearly log.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p>Rates and thresholds are the defaults above and are editable; the tool does not fetch notifications. Each night is rated by the rate row in force on that night; it does not apply the special time-of-supply rules for a change in rate (section 14, CGST Act) where invoice, payment and stay fall on different sides of the change.</p>
+          <p>Tax is calculated per invoice row, each half rounded to the paisa. Inclusive prices are backed out to the paisa, so the invoice total may differ from the quoted inclusive price by a paisa or two.</p>
+          <p>Food, laundry, minibar and other services billed separately are not on this invoice: they have their own rates. A hotel with rooms in both slabs must reverse input tax credit for the no-ITC supplies; the invoice flags this but does not compute the reversal.</p>
+          <p>Bookings through an e-commerce operator, credit notes, refund vouchers, e-invoicing (IRN) and GST returns are out of scope.</p>
+          <p>Everything is stored only in this browser's local storage. Back it up as JSON; clearing the browser erases it.</p>
+        </details>
+        <div class="note">A helper to get the rate and paperwork right — not legal or tax advice. Confirm rates, thresholds and declaration dates with your tax adviser or the current CBIC notifications.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/hotel-room-gst-rate-tax-invoice">Source</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <div id="printdoc" class="printdoc"></div>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/gst.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
