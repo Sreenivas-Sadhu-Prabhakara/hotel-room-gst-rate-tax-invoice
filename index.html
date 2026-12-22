@@ -70,7 +70,7 @@
         <details class="ratebox" id="ratebox">
           <summary>Rate table — check current rules</summary>
           <p class="fine">Accommodation slabs by date the night falls on. These are defaults, not legal advice: confirm against the current notification and edit if the law changes.</p>
-          <div class="tablewrap">
+          <div tabindex="0" class="tablewrap">
             <table class="breakdown edit" id="regimes">
               <thead><tr><th>In force from</th><th class="num">Threshold ₹ / unit / day</th><th class="num">Rate up to threshold %</th><th>ITC on low slab</th><th class="num">Rate above %</th></tr></thead>
               <tbody></tbody>
@@ -125,7 +125,7 @@
           <div class="field"><label for="i-gaddr">Guest address</label><input type="text" id="i-gaddr"></div>
         </div>
         <h3 class="sub3">Rooms</h3>
-        <div class="tablewrap">
+        <div tabindex="0" class="tablewrap">
           <table class="breakdown edit" id="lines">
             <thead><tr><th>Room / description</th><th>Check-in</th><th class="num">Nights</th><th class="num">Rate / night ₹</th><th class="num">Extra bed ₹</th><th class="num">Discount / night ₹</th><th><span class="sr">Remove</span></th></tr></thead>
             <tbody></tbody>
@@ -212,14 +212,14 @@
 
       <section class="card block" id="log">
         <h2>Rate-decision log</h2>
-        <div class="tablewrap"><table class="breakdown" id="log-table"><thead><tr><th>FY</th><th>Recorded</th><th class="num">Prev-FY max / unit / day</th><th>Declaration</th><th>Status</th><th>Restaurant</th><th>Room slabs in force</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+        <div tabindex="0" class="tablewrap"><table class="breakdown" id="log-table"><thead><tr><th>FY</th><th>Recorded</th><th class="num">Prev-FY max / unit / day</th><th>Declaration</th><th>Status</th><th>Restaurant</th><th>Room slabs in force</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
         <div class="btnrow"><button class="btn ghost" id="log-csv" type="button">Export CSV</button><button class="btn ghost" id="log-print" type="button">Print log</button></div>
       </section>
 
       <!-- Register -->
       <section class="card block" id="register">
         <h2>6 · Register of issued documents</h2>
-        <div class="tablewrap"><table class="breakdown" id="reg-table"><thead><tr><th>Type</th><th>Number</th><th>Date</th><th>Guest</th><th class="num">Taxable</th><th class="num">CGST</th><th class="num">SGST/UTGST</th><th class="num">Total</th></tr></thead><tbody></tbody></table></div>
+        <div tabindex="0" class="tablewrap"><table class="breakdown" id="reg-table"><thead><tr><th>Type</th><th>Number</th><th>Date</th><th>Guest</th><th class="num">Taxable</th><th class="num">CGST</th><th class="num">SGST/UTGST</th><th class="num">Total</th></tr></thead><tbody></tbody></table></div>
         <div class="btnrow">
           <button class="btn ghost" id="reg-csv" type="button">Export CSV</button>
           <button class="btn ghost" id="reg-json" type="button">Back up all data (JSON)</button>
@@ -239,7 +239,7 @@
         <p><strong>Specified premises.</strong> From 1 April 2025 a hotel premises is "specified premises" for a financial year if, in the previous year, it charged more than ₹7,500 per unit per day for any room, or if the owner opted in by declaration. The status decides the restaurant rate at the premises: 18% with input tax credit, or 5% without. Use the comparison to see which is cheaper, record the decision, and print the log for your auditor.</p>
 
         <h2>Rules the tool implements</h2>
-        <div class="tablewrap">
+        <div tabindex="0" class="tablewrap">
           <table class="breakdown">
             <thead><tr><th>Rule</th><th>What the tool does with it</th></tr></thead>
             <tbody>
