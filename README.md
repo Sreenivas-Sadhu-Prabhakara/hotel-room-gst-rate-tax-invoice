@@ -42,7 +42,8 @@ specified-premises choice.
 
 | Rule | What the tool does |
 |------|--------------------|
-| GST on hotel accommodation, SAC 9963, rate by value of supply per unit per day | Slab per room-night on transaction value. Defaults: from 22 Sep 2025, up to ₹7,500 at 5% without ITC, above at 18%; from 18 Jul 2022, 12% / 18%. **Editable — check current rules.** |
+| GST on hotel accommodation, SAC 9963, rate by value of supply per unit per day | Slab per room-night on transaction value. Defaults: from 22 Sep 2025, up to ₹7,500 at 5% without ITC (one exception from 1 Nov 2026, next row), above at 18%; from 18 Jul 2022, 12% / 18%. **Editable — check current rules.** |
+| [Notification 06/2026-Central Tax (Rate)](https://www.caalley.com/gst26/cgst-rate-notification-06.pdf), 27 Oct 2026, serial 7(i) — in force from 1 Nov 2026 | A 5% room still carries no input tax credit, except GST on hotel accommodation bought from another hotel, capped at 2.5% CGST + 2.5% SGST of its value. Nights before 1 Nov 2026: no credit at all. The rate check and invoice word this by the night's date (`BOUGHT_IN_ROOM_ITC` in `assets/gst.js`); the credit itself is not computed. Checked against the notification text on 22 Dec 2026. |
 | Section 15, CGST Act — value of supply | A discount recorded on the invoice lowers the value and can change the slab. |
 | Section 12(3), IGST Act — place of supply | The location of the hotel, so always CGST + SGST (UTGST in UTs without a legislature), never IGST. |
 | Rule 46, CGST Rules — tax invoice | Required particulars; serial of up to 16 characters (letters, digits, `-`, `/`), unique per series. |
@@ -78,7 +79,8 @@ floats); `assets/app.js` wires it to the page; `test/gst.test.cjs` covers it.
 - Tax is rounded to the paisa per invoice row. Inclusive tariffs are backed out to the
   paisa, so totals can differ from the quoted inclusive price by a paisa or two.
 - Rooms and extra beds only: food, laundry and other separately billed services are not on
-  the invoice. ITC reversal for no-ITC supplies is flagged, not calculated.
+  the invoice. ITC reversal for no-ITC supplies is flagged, not calculated, and so is the credit
+  allowed from 1 Nov 2026 on rooms bought from another hotel.
 - Not covered: credit notes, refund vouchers, bookings through e-commerce operators,
   e-invoicing (IRN), GST returns, and stays before 18 Jul 2022.
 - Judgement calls: the specified-premises threshold is taken from the room rate row in force

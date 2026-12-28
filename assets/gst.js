@@ -75,6 +75,20 @@
     { from: "2025-09-22", label: "From 22 Sep 2025", threshold: 750000n, lowBp: 500n, lowItc: false, highBp: 1800n }
   ];
 
+  // From 1 Nov 2026 a room in the no-credit slab may still take one credit: GST on hotel
+  // accommodation bought from another hotel, capped at 2.5% CGST + 2.5% SGST of its value.
+  // Notification 06/2026-Central Tax (Rate), 27 Oct 2026, serial 7(i):
+  // https://www.caalley.com/gst26/cgst-rate-notification-06.pdf . Nights before keep no credit at all.
+  var BOUGHT_IN_ROOM_ITC = { from: "2026-11-01", fromLabel: "1 Nov 2026", capBp: 500n, rule: "Notification 06/2026-Central Tax (Rate)" };
+
+  // Wording for a room-night in a no-ITC slab, picked by the night's date.
+  function noItcText(iso) {
+    var b = BOUGHT_IN_ROOM_ITC;
+    return iso >= b.from
+      ? "no input tax credit on this supply, except on accommodation bought from another hotel, up to " + formatRate(b.capBp) + " of its value (from " + b.fromLabel + ", " + b.rule + ")"
+      : "no input tax credit on this supply";
+  }
+
   // The regime in force on a date: the latest `from` on or before it. null if none.
   function regimeFor(iso, regimes) {
     var best = null;
@@ -180,7 +194,9 @@
       ok: errors.length === 0, errors: errors, rows: rows,
       taxable: taxable, central: central, state: state, total: total,
       advance: advance, balance: total - advance,
-      mixedNoItc: rows.some(function (r) { return !r.itc; }) && rows.some(function (r) { return r.itc; })
+      mixedNoItc: rows.some(function (r) { return !r.itc; }) && rows.some(function (r) { return r.itc; }),
+      // a no-ITC night on or after the bought-in-room exception date
+      boughtInItc: rows.some(function (r) { return !r.itc && r.to >= BOUGHT_IN_ROOM_ITC.from; })
     };
   }
 
@@ -275,7 +291,7 @@
   var api = {
     parseMoney: parseMoney, parseRate: parseRate, divRound: divRound, formatINR: formatINR, formatRate: formatRate,
     isISODate: isISODate, addDays: addDays, fyOf: fyOf,
-    DEFAULT_REGIMES: DEFAULT_REGIMES, regimeFor: regimeFor, slab: slab, fromInclusive: fromInclusive,
+    DEFAULT_REGIMES: DEFAULT_REGIMES, BOUGHT_IN_ROOM_ITC: BOUGHT_IN_ROOM_ITC, noItcText: noItcText, regimeFor: regimeFor, slab: slab, fromInclusive: fromInclusive,
     splitTax: splitTax, rateCheck: rateCheck, computeInvoice: computeInvoice, computeAdvance: computeAdvance,
     specifiedPremises: specifiedPremises, restaurantCompare: restaurantCompare,
     STATES: STATES, checkGstin: checkGstin, gstinCheckChar: gstinCheckChar,

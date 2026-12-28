@@ -243,7 +243,8 @@
           <table class="breakdown">
             <thead><tr><th>Rule</th><th>What the tool does with it</th></tr></thead>
             <tbody>
-              <tr><td>Accommodation rate, SAC 9963 — value per unit per day</td><td>Slab per room-night on transaction value; default ≤ ₹7,500 at 5% without ITC and above at 18% from 22 Sep 2025; 12% / 18% from 18 Jul 2022. Editable — check current rules.</td></tr>
+              <tr><td>Accommodation rate, SAC 9963 — value per unit per day</td><td>Slab per room-night on transaction value; default ≤ ₹7,500 at 5% without ITC (one exception from 1 Nov 2026, next row) and above at 18% from 22 Sep 2025; 12% / 18% from 18 Jul 2022. Editable — check current rules.</td></tr>
+              <tr><td>Notification 06/2026-Central Tax (Rate), serial 7(i), from 1 Nov 2026</td><td>A 5% room still carries no input tax credit, except GST on accommodation bought from another hotel, capped at 2.5% CGST + 2.5% SGST of its value. Nights before 1 Nov 2026 carry no credit at all. The tool words the rate check and invoice by the night's date; it does not compute the credit.</td></tr>
               <tr><td>Section 15, CGST Act (value of supply)</td><td>Discount recorded on the invoice lowers the value and can change the slab.</td></tr>
               <tr><td>Section 12(3), IGST Act (place of supply)</td><td>Location of the hotel, so CGST + SGST/UTGST, never IGST.</td></tr>
               <tr><td>Rule 46, CGST Rules (tax invoice)</td><td>Supplier and recipient details, GSTIN, serial of up to 16 characters, SAC, value, rate, tax, place of supply, reverse-charge statement, signature line.</td></tr>
@@ -257,7 +258,7 @@
           <summary>Assumptions &amp; limits</summary>
           <p>Rates and thresholds are the defaults above and are editable; the tool does not fetch notifications. Each night is rated by the rate row in force on that night; it does not apply the special time-of-supply rules for a change in rate (section 14, CGST Act) where invoice, payment and stay fall on different sides of the change.</p>
           <p>Tax is calculated per invoice row, each half rounded to the paisa. Inclusive prices are backed out to the paisa, so the invoice total may differ from the quoted inclusive price by a paisa or two.</p>
-          <p>Food, laundry, minibar and other services billed separately are not on this invoice: they have their own rates. A hotel with rooms in both slabs must reverse input tax credit for the no-ITC supplies; the invoice flags this but does not compute the reversal.</p>
+          <p>Food, laundry, minibar and other services billed separately are not on this invoice: they have their own rates. A hotel with rooms in both slabs must reverse input tax credit for the no-ITC supplies (from 1 November 2026, except credit on rooms bought from another hotel, up to 5% of their value); the invoice flags this but does not compute the reversal or the allowed credit.</p>
           <p>Bookings through an e-commerce operator, credit notes, refund vouchers, e-invoicing (IRN) and GST returns are out of scope.</p>
           <p>Everything is stored only in this browser's local storage. Back it up as JSON; clearing the browser erases it.</p>
         </details>

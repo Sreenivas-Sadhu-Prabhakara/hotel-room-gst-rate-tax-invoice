@@ -187,3 +187,18 @@ test("serials: 16-char limit, FY prefix, next number", () => {
 test("csv quotes and defuses formula-looking cells", () => {
   assert.equal(G.csv([["a,b", 'x"y', "=SUM(A1)", "-12.50"]]), '"a,b","x""y",\'=SUM(A1),-12.50\n');
 });
+
+test("5% rooms: bought-in-room credit exception starts 1 Nov 2026, not a day earlier", () => {
+  assert.equal(G.BOUGHT_IN_ROOM_ITC.from, "2026-11-01");
+  assert.equal(G.noItcText("2026-10-31"), "no input tax credit on this supply");
+  assert.match(G.noItcText("2026-11-01"), /^no input tax credit on this supply, except on accommodation bought from another hotel, up to 5% of its value/);
+  // the slab itself does not change: still no ITC at 5%
+  assert.deepEqual(G.slab(750000n, G.regimeFor("2026-11-01", R)), { band: "low", rateBp: 500n, itc: false });
+  const mixed = (checkIn, nights) => G.computeInvoice([
+    { desc: "Standard", checkIn, nights, rate: 350000n, extra: 0n, discount: 0n },
+    { desc: "Suite", checkIn, nights, rate: 1200000n, extra: 0n, discount: 0n }
+  ], { regimes: R, inclusive: false, advance: 0n });
+  assert.equal(mixed("2026-10-30", 2).boughtInItc, false); // last night 31 Oct
+  assert.equal(mixed("2026-10-31", 2).boughtInItc, true);  // second night 1 Nov
+  assert.equal(mixed("2026-10-31", 2).total, mixed("2026-10-30", 2).total); // wording only, no amount changes
+});

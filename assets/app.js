@@ -117,7 +117,7 @@
     }
     var half = c.slab.rateBp / 2n, levy = hotelGstin().ok ? hotelGstin().levy : "SGST";
     $("c-v").textContent = pct(c.slab.rateBp);
-    $("c-sub").textContent = "CGST " + pct(half) + " + " + levy + " " + pct(half) + " · " + (c.slab.itc ? "input tax credit allowed" : "no input tax credit on this supply") + " · rate row " + c.regime.label;
+    $("c-sub").textContent = "CGST " + pct(half) + " + " + levy + " " + pct(half) + " · " + (c.slab.itc ? "input tax credit allowed" : G.noItcText($("c-date").value)) + " · rate row " + c.regime.label;
     var rows = [
       ["Transaction value per unit per day", fmt(c.value)],
       ["Slab", c.slab.band === "low" ? "Up to " + fmt(c.regime.threshold) : "Above " + fmt(c.regime.threshold)],
@@ -209,7 +209,7 @@
     }).join("");
     var html = docHead("Tax invoice", no, $("i-date").value) +
       "<div class='parties'>" + partyBlock("Recipient", $("i-guest").value.trim(), $("i-gaddr").value.trim(), ggc && ggc.ok ? ggc.gstin : "") + "</div>" +
-      "<div class='tablewrap'><table class='breakdown doctable'><thead><tr><th>Description</th><th>SAC</th><th class='num'>Qty (unit-days)</th><th class='num'>Value / unit / day</th><th class='num'>Taxable value</th><th class='num'>CGST</th><th class='num'>" + levy + "</th><th class='num'>Total</th></tr></thead><tbody>" + body + "</tbody></table></div>" +
+      "<div tabindex='0' class='tablewrap'><table class='breakdown doctable'><thead><tr><th>Description</th><th>SAC</th><th class='num'>Qty (unit-days)</th><th class='num'>Value / unit / day</th><th class='num'>Taxable value</th><th class='num'>CGST</th><th class='num'>" + levy + "</th><th class='num'>Total</th></tr></thead><tbody>" + body + "</tbody></table></div>" +
       "<table class='breakdown totals'><tbody>" +
       "<tr><td>Taxable value</td><td class='num'>" + esc(fmt(inv.taxable)) + "</td></tr>" +
       "<tr><td>CGST</td><td class='num'>" + esc(fmt(inv.central)) + "</td></tr>" +
@@ -217,7 +217,7 @@
       "<tr class='total'><td>Invoice total</td><td class='num'>" + esc(fmt(inv.total)) + "</td></tr>" +
       (inv.advance > 0n ? "<tr><td>Less advance received (voucher " + esc($("i-advref").value.trim()) + ")</td><td class='num'>" + esc(fmt(inv.advance)) + "</td></tr><tr class='total'><td>Balance payable</td><td class='num'>" + esc(fmt(inv.balance)) + "</td></tr>" : "") +
       "</tbody></table>" +
-      (inv.mixedNoItc ? "<p class='dk'>This invoice has room-nights in a no-ITC slab and others with ITC: input tax credit used for the no-ITC supplies must be reversed in your returns.</p>" : "") +
+      (inv.mixedNoItc ? "<p class='dk'>This invoice has room-nights in a no-ITC slab and others with ITC: input tax credit used for the no-ITC supplies must be reversed in your returns" + (inv.boughtInItc ? ", except, for nights from " + G.BOUGHT_IN_ROOM_ITC.fromLabel + ", credit on accommodation bought from another hotel, up to " + pct(G.BOUGHT_IN_ROOM_ITC.capBp) + " of its value" : "") + ".</p>" : "") +
       signLine();
     $("i-doc").innerHTML = html;
     var errBox = $("i-err");
@@ -342,7 +342,7 @@
     $("s-sub").textContent = r.status === "mandatory"
       ? "Previous-year value above " + fmt(reg.threshold) + " per unit per day: restaurant at " + pct(spec) + " with ITC."
       : r.status === "declared" ? "Opted in by declaration: restaurant at " + pct(spec) + " with ITC." : "Restaurant at " + pct(other) + " without ITC.";
-    var rows = [["Restaurant rate", pct(r.restaurantBp) + (r.restaurantItc ? " with ITC" : " without ITC")], ["Room slabs (from 1 Apr " + m[1] + ")", "≤ " + fmt(reg.threshold) + ": " + pct(reg.lowBp) + (reg.lowItc ? "" : " no ITC") + " · above: " + pct(reg.highBp)]];
+    var rows = [["Restaurant rate", pct(r.restaurantBp) + (r.restaurantItc ? " with ITC" : " without ITC")], ["Room slabs (from 1 Apr " + m[1] + ")", "≤ " + fmt(reg.threshold) + ": " + pct(reg.lowBp) + (reg.lowItc ? "" : " no ITC" + ((+m[1] + 1) + "-03-31" >= G.BOUGHT_IN_ROOM_ITC.from ? " (from " + G.BOUGHT_IN_ROOM_ITC.fromLabel + ": except rooms bought from another hotel, up to " + pct(G.BOUGHT_IN_ROOM_ITC.capBp) + ")" : "")) + " · above: " + pct(reg.highBp)]];
     var cmp = null;
     if (turn > 0n) {
       cmp = G.restaurantCompare(turn, itc, spec, other);
