@@ -43,12 +43,12 @@ specified-premises choice.
 | Rule | What the tool does |
 |------|--------------------|
 | GST on hotel accommodation, SAC 9963, rate by value of supply per unit per day | Slab per room-night on transaction value. Defaults: from 22 Sep 2025, up to ₹7,500 at 5% without ITC (one exception from 1 Nov 2026, next row), above at 18%; from 18 Jul 2022, 12% / 18%. **Editable — check current rules.** |
-| [Notification 06/2026-Central Tax (Rate)](https://www.caalley.com/gst26/cgst-rate-notification-06.pdf), 27 Oct 2026, serial 7(i) — in force from 1 Nov 2026 | A 5% room still carries no input tax credit, except GST on hotel accommodation bought from another hotel, capped at 2.5% CGST + 2.5% SGST of its value. Nights before 1 Nov 2026: no credit at all. The rate check and invoice word this by the night's date (`BOUGHT_IN_ROOM_ITC` in `assets/gst.js`); the credit itself is not computed. Checked against the notification text on 22 Dec 2026. |
+| [Notification 06/2026-Central Tax (Rate)](https://www.caalley.com/gst26/cgst-rate-notification-06.pdf), 27 Oct 2026, serial 7(i) — in force from 1 Nov 2026 | A 5% room still carries no input tax credit, except GST on hotel accommodation bought from another hotel, capped at 2.5% CGST + 2.5% SGST of its value. Nights before 1 Nov 2026: no credit at all. The rate check and invoice word this by the night's date (`BOUGHT_IN_ROOM_ITC` in `assets/gst.js`); the credit itself is not computed. Checked against the notification text on 22 Dec 2026 and again on 29 Dec 2026. |
 | Section 15, CGST Act — value of supply | A discount recorded on the invoice lowers the value and can change the slab. |
 | Section 12(3), IGST Act — place of supply | The location of the hotel, so always CGST + SGST (UTGST in UTs without a legislature), never IGST. |
 | Rule 46, CGST Rules — tax invoice | Required particulars; serial of up to 16 characters (letters, digits, `-`, `/`), unique per series. |
 | Section 31(3)(d), CGST Act and rule 50, CGST Rules — receipt voucher | Voucher on advance; 18% when the rate is not determinable (editable). |
-| Specified premises (from 1 Apr 2025) | Previous-FY value above the threshold for any unit, or opted in by declaration: restaurant 18% with ITC, otherwise 5% without ITC. Rates editable. |
+| Specified premises (from 1 Apr 2025) | Previous-FY value above the threshold for any unit, or opted in by declaration: restaurant 18% with ITC, otherwise 5% without ITC; from 1 Nov 2026 (Notification 06/2026-Central Tax (Rate), serial 7(ii)) the 5% restaurant may still take credit on restaurant service bought from another restaurant not at specified premises. The comparison does not count that credit. Rates editable. |
 
 The GSTIN check verifies the format, the state code and the check character.
 

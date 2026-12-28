@@ -81,6 +81,20 @@
   // https://www.caalley.com/gst26/cgst-rate-notification-06.pdf . Nights before keep no credit at all.
   var BOUGHT_IN_ROOM_ITC = { from: "2026-11-01", fromLabel: "1 Nov 2026", capBp: 500n, rule: "Notification 06/2026-Central Tax (Rate)" };
 
+  // Same notification, serial 7(ii): a restaurant not at specified premises (5%, no credit) may take
+  // credit on restaurant service bought from another restaurant not at specified premises. No cap is
+  // stated for this item. Read in the notification text on 29 Dec 2026.
+  var BOUGHT_IN_RESTAURANT_ITC = { from: "2026-11-01", fromLabel: "1 Nov 2026", rule: "Notification 06/2026-Central Tax (Rate), serial 7(ii)" };
+
+  // Restaurant credit wording for a period ending on `toIso` (a financial year's 31 March).
+  function restaurantItcText(itc, toIso) {
+    if (itc) return "with ITC";
+    var b = BOUGHT_IN_RESTAURANT_ITC;
+    return toIso >= b.from
+      ? "without ITC (from " + b.fromLabel + ": except on restaurant service bought from another restaurant not at specified premises, " + b.rule + ")"
+      : "without ITC";
+  }
+
   // Wording for a room-night in a no-ITC slab, picked by the night's date.
   function noItcText(iso) {
     var b = BOUGHT_IN_ROOM_ITC;
@@ -291,7 +305,7 @@
   var api = {
     parseMoney: parseMoney, parseRate: parseRate, divRound: divRound, formatINR: formatINR, formatRate: formatRate,
     isISODate: isISODate, addDays: addDays, fyOf: fyOf,
-    DEFAULT_REGIMES: DEFAULT_REGIMES, BOUGHT_IN_ROOM_ITC: BOUGHT_IN_ROOM_ITC, noItcText: noItcText, regimeFor: regimeFor, slab: slab, fromInclusive: fromInclusive,
+    DEFAULT_REGIMES: DEFAULT_REGIMES, BOUGHT_IN_ROOM_ITC: BOUGHT_IN_ROOM_ITC, noItcText: noItcText, BOUGHT_IN_RESTAURANT_ITC: BOUGHT_IN_RESTAURANT_ITC, restaurantItcText: restaurantItcText, regimeFor: regimeFor, slab: slab, fromInclusive: fromInclusive,
     splitTax: splitTax, rateCheck: rateCheck, computeInvoice: computeInvoice, computeAdvance: computeAdvance,
     specifiedPremises: specifiedPremises, restaurantCompare: restaurantCompare,
     STATES: STATES, checkGstin: checkGstin, gstinCheckChar: gstinCheckChar,

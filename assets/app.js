@@ -339,10 +339,11 @@
     var r = G.specifiedPremises({ prevFyMax: max, threshold: reg.threshold, declared: $("s-decl").checked, specifiedBp: spec, otherBp: other });
     var label = { mandatory: "Specified premises", declared: "Specified (by declaration)", not: "Not specified premises" }[r.status];
     $("s-v").textContent = label;
+    var fyEnd = (+m[1] + 1) + "-03-31";
     $("s-sub").textContent = r.status === "mandatory"
       ? "Previous-year value above " + fmt(reg.threshold) + " per unit per day: restaurant at " + pct(spec) + " with ITC."
-      : r.status === "declared" ? "Opted in by declaration: restaurant at " + pct(spec) + " with ITC." : "Restaurant at " + pct(other) + " without ITC.";
-    var rows = [["Restaurant rate", pct(r.restaurantBp) + (r.restaurantItc ? " with ITC" : " without ITC")], ["Room slabs (from 1 Apr " + m[1] + ")", "≤ " + fmt(reg.threshold) + ": " + pct(reg.lowBp) + (reg.lowItc ? "" : " no ITC" + ((+m[1] + 1) + "-03-31" >= G.BOUGHT_IN_ROOM_ITC.from ? " (from " + G.BOUGHT_IN_ROOM_ITC.fromLabel + ": except rooms bought from another hotel, up to " + pct(G.BOUGHT_IN_ROOM_ITC.capBp) + ")" : "")) + " · above: " + pct(reg.highBp)]];
+      : r.status === "declared" ? "Opted in by declaration: restaurant at " + pct(spec) + " with ITC." : "Restaurant at " + pct(other) + " " + G.restaurantItcText(false, fyEnd) + ".";
+    var rows = [["Restaurant rate", pct(r.restaurantBp) + " " + G.restaurantItcText(r.restaurantItc, fyEnd)], ["Room slabs (from 1 Apr " + m[1] + ")", "≤ " + fmt(reg.threshold) + ": " + pct(reg.lowBp) + (reg.lowItc ? "" : " no ITC" + ((+m[1] + 1) + "-03-31" >= G.BOUGHT_IN_ROOM_ITC.from ? " (from " + G.BOUGHT_IN_ROOM_ITC.fromLabel + ": except rooms bought from another hotel, up to " + pct(G.BOUGHT_IN_ROOM_ITC.capBp) + ")" : "")) + " · above: " + pct(reg.highBp)]];
     var cmp = null;
     if (turn > 0n) {
       cmp = G.restaurantCompare(turn, itc, spec, other);

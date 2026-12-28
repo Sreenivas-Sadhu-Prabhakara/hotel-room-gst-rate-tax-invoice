@@ -202,3 +202,12 @@ test("5% rooms: bought-in-room credit exception starts 1 Nov 2026, not a day ear
   assert.equal(mixed("2026-10-31", 2).boughtInItc, true);  // second night 1 Nov
   assert.equal(mixed("2026-10-31", 2).total, mixed("2026-10-30", 2).total); // wording only, no amount changes
 });
+
+test("review: 5% restaurant credit exception (serial 7(ii)) is named for years after 1 Nov 2026 only", () => {
+  assert.equal(G.BOUGHT_IN_RESTAURANT_ITC.from, "2026-11-01");
+  assert.equal(G.restaurantItcText(false, "2026-03-31"), "without ITC"); // FY 2025-26
+  assert.match(G.restaurantItcText(false, "2027-03-31"), /^without ITC \(from 1 Nov 2026: except on restaurant service bought from another restaurant not at specified premises, Notification 06\/2026-Central Tax \(Rate\), serial 7\(ii\)\)$/);
+  assert.equal(G.restaurantItcText(true, "2027-03-31"), "with ITC");
+  assert.equal(G.restaurantItcText(false, "2026-10-31"), "without ITC"); // the day before
+  assert.match(G.restaurantItcText(false, "2026-11-01"), /except/);    // the day itself
+});
